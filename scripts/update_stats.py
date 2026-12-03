@@ -181,7 +181,7 @@ def draw(s: dict) -> str:
     body.append(f'<text x="{W - lx}" y="{y}" font-size="11" fill="{DUSK}" text-anchor="end">'
                 f'updated {stamp}</text>')
 
-    return window(W, H, "heramb@dubai: ~/stats", "".join(body),
+    return window(W, H, "heramb@gg: ~/stats", "".join(body),
                   label=f"GitHub stats for {LOGIN}: {s['contributions']} contributions in the last year")
 
 
@@ -193,7 +193,7 @@ def main() -> None:
     args = ap.parse_args()
     if args.placeholder:
         msg = ts("~ ", DUSK) + ts("$ ", NEON) + ts("fetching stats... the daily workflow fills this in", SAND)
-        args.out.write_text(window(1000, 140, "heramb@dubai: ~/stats",
+        args.out.write_text(window(1000, 140, "heramb@gg: ~/stats",
                                    f'<text x="34" y="92" font-size="14.5">{msg}</text>',
                                    label="GitHub stats, waiting for the first workflow run"), encoding="utf-8")
         print(f"Wrote placeholder {args.out}")

@@ -7,6 +7,7 @@ Usage:
 
 Edit INFO below to change the card. Needs numpy.
 """
+from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -17,24 +18,48 @@ from theme import DUNE, DUSK, GLINT, NEON, RULE, ROSE, SAND, window
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# The neofetch card. Keep values under ~52 characters so they fit.
-USER, HOST = "heramb", "dubai"
+# The neofetch card. Keep values under ~44 characters so they fit.
+USER, HOST = "heramb", "gg"
+
+# Jobs, with start and end dates. The experience badges are worked out from
+# these every time the card is built (the daily workflow rebuilds it), so the
+# months stay right without anyone editing them. end=None means current.
+NOW_JOB = ("SDE @ Invade Agro Global, Dubai", date(2026, 9, 24), None)
+LAST_JOB = ("AI SDE Intern @ Invade Code Ltd", date(2026, 1, 1), date(2026, 8, 31))
+HON_MENTIONS = "None (yet)"
+
+
+def months(start: date, end: date | None) -> float:
+    return ((end or date.today()) - start).days / 30.44
+
+
+def span(m: float) -> str:
+    m = max(1, round(m))
+    years, rest = divmod(m, 12)
+    if not years:
+        return f"{rest} mo"
+    return f"{years} yr" + (f" {rest} mo" if rest else "")
+
+
+# (key, value, badge or None). A badge is drawn as a small pill after the value.
 INFO = [
-    ("Name", "Heramb Joshi"),
-    ("Role", "AI-native engineer"),
-    ("Based", "Dubai, UAE"),
-    ("Does", "Ships AI products and the infra they run on"),
-    ("Building", "Korve, a visual builder for AWS (beta)"),
-    ("Serving", "Local LLMs with vLLM, self-hosted"),
-    ("Infra", "Docker, Coolify, Cloudflare Tunnel, Tor"),
-    ("Tools", "Claude Code, GitHub Actions, Linux"),
-    ("Education", "Pursuing master's in CS (MCA)"),
-    ("", "B.Sc. Cloud Computing (Hons.)"),
+    ("Name", "Heramb Joshi", None),
+    ("Role", "AI-native software engineer", None),
+    ("Does", NOW_JOB[0], span(months(*NOW_JOB[1:]))),
+    ("Last job", LAST_JOB[0], span(months(*LAST_JOB[1:]))),
+    ("Experience", "total", span(months(*NOW_JOB[1:]) + months(*LAST_JOB[1:]))),
+    ("Hon. mentions", HON_MENTIONS, None),
+    ("Cloud", "AWS, Azure, GCP, Kubernetes, Docker", None),
+    ("DevOps", "Terraform, GitHub Actions, ArgoCD, Grafana", None),
+    ("AI", "LLM serving (vLLM), RAG, MCP, agents", None),
+    ("Building", "Korve, a visual builder for AWS (beta)", None),
+    ("Education", "Pursuing master's in CS (MCA)", None),
+    ("", "B.Sc. Cloud Computing (Hons.)", None),
 ]
 
-W, H = 1000, 500
+W, H = 1000, 540
 PANEL_X0, PANEL_X1 = 26, 428          # left panel, the glasses live here
-CARD_X, CARD_Y, CARD_FS, CARD_LH = 466, 80, 15, 26
+CARD_X, CARD_Y, CARD_FS, CARD_LH = 462, 78, 14, 25
 LH_EM = 1.05                          # ASCII line height in em
 # Pose: three-quarter view facing right (arms trailing off to the left), with a
 # slow sway around it so the 3D shape reads.
@@ -91,7 +116,7 @@ def build() -> str:
     fs = char_w / 0.6
     lh = fs * LH_EM
     art_h = n_rows * lh
-    eq_top = 420
+    eq_top = H - 80
     art_y0 = 46 + (eq_top - 46 - art_h) / 2   # centre between title bar and equalizer
     step = SPIN_SECONDS / FRAMES
 
@@ -151,9 +176,21 @@ def build() -> str:
     host = ts(USER, NEON, True) + ts("@", ROSE, True) + ts(HOST, SAND, True)
     card.append(line(n, host, t_out)); n += 1
     card.append(line(n, ts("─" * (len(USER) + 1 + len(HOST)), RULE), t_out + line_gap)); n += 1
-    key_w = max(len(k) for k, _ in INFO) + 2
-    for j, (k, v) in enumerate(INFO):
-        card.append(line(n, ts(k.ljust(key_w), NEON) + ts(v, SAND), t_out + (j + 2) * line_gap))
+    key_w = max(len(k) for k, _, _ in INFO) + 2
+    cw = CARD_FS * 0.6
+    for j, (k, v, badge) in enumerate(INFO):
+        delay = t_out + (j + 2) * line_gap
+        card.append(line(n, ts(k.ljust(key_w), NEON) + ts(v, SAND), delay))
+        if badge:
+            bx = CARD_X + (key_w + len(v) + 1.2) * cw
+            by = CARD_Y + n * CARD_LH
+            bw = (len(badge) + 1.6) * cw
+            card.append(
+                f'<g class="o" style="animation-delay:{delay:.2f}s">'
+                f'<rect x="{bx:.1f}" y="{by - 13.5:.1f}" width="{bw:.1f}" height="18" rx="9" '
+                f'fill="none" stroke="{ROSE}" stroke-opacity="0.7"/>'
+                f'<text x="{bx + 0.8 * cw:.1f}" y="{by}" font-size="{CARD_FS - 1}" fill="{ROSE}">{escape(badge)}</text></g>'
+            )
         n += 1
     n += 0.4
     swatch_delay = t_out + (len(INFO) + 2) * line_gap
