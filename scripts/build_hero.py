@@ -28,12 +28,13 @@ INFO = [
     ("Serving", "Local LLMs with vLLM, self-hosted"),
     ("Infra", "Docker, Coolify, Cloudflare Tunnel, Tor"),
     ("Tools", "Claude Code, GitHub Actions, Linux"),
-    ("Studied", "B.Sc. Cloud Computing (Hons.)"),
+    ("Education", "Pursuing master's in CS (MCA)"),
+    ("", "B.Sc. Cloud Computing (Hons.)"),
 ]
 
 W, H = 1000, 500
 PANEL_X0, PANEL_X1 = 26, 428          # left panel, the glasses live here
-CARD_X, CARD_Y, CARD_FS, CARD_LH = 466, 82, 15, 27
+CARD_X, CARD_Y, CARD_FS, CARD_LH = 466, 80, 15, 26
 LH_EM = 1.05                          # ASCII line height in em
 # Pose: three-quarter view facing right (arms trailing off to the left), with a
 # slow sway around it so the 3D shape reads.
