@@ -6,8 +6,9 @@
 
 [![Korve](https://img.shields.io/badge/korve.cloud-161E38?style=for-the-badge&logo=icloud&logoColor=7DE3EC)](https://www.korve.cloud)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-161E38?style=for-the-badge&logo=linkedin&logoColor=7DE3EC)](https://linkedin.com/in/hmj2504)
-[![Email](https://img.shields.io/badge/Email-161E38?style=for-the-badge&logo=gmail&logoColor=7DE3EC)](mailto:joshiheramb2109@gmail.com)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-161E38?style=for-the-badge&logo=huggingface&logoColor=7DE3EC)](https://huggingface.co/heramb04)
+
+[![joshiheramb2109@gmail.com](https://img.shields.io/badge/joshiheramb2109%40gmail.com-161E38?style=flat-square&logo=gmail&logoColor=7DE3EC)](mailto:joshiheramb2109@gmail.com) / [![herambj9823@gmail.com](https://img.shields.io/badge/herambj9823%40gmail.com-161E38?style=flat-square&logo=gmail&logoColor=7DE3EC)](mailto:herambj9823@gmail.com)
 
 </div>
 
