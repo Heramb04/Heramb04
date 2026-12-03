@@ -1,0 +1,48 @@
+name: Refresh profile stats
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily, 07:17 Dubai time
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Draw stats card
+        env:
+          # Optional: add a PROFILE_TOKEN secret (classic PAT, read:user + repo)
+          # to count private contributions. Without it, public data only.
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+        run: python scripts/update_stats.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/stats.svg; then
+            echo "No change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/stats.svg
+          git commit -m "Refresh stats card"
+          git push
