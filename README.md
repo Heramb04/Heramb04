@@ -1,18 +1,21 @@
 <div align="center">
 
-<img src="assets/hero.svg" width="100%" alt="3D ASCII thug-life glasses spinning beside a neofetch card: Heramb Joshi, AI-native engineer based in Dubai">
+<img src="assets/hero.svg" width="100%" alt="3D ASCII thug-life glasses beside a neofetch card: Heramb Joshi, AI-native engineer based in Dubai">
 
 <br>
 
 [![Korve](https://img.shields.io/badge/korve.cloud-161E38?style=for-the-badge&logo=icloud&logoColor=7DE3EC)](https://www.korve.cloud)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-161E38?style=for-the-badge&logo=linkedin&logoColor=7DE3EC)](https://linkedin.com/in/hmj2504)
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-161E38?style=for-the-badge&logo=huggingface&logoColor=7DE3EC)](https://huggingface.co/heramb04)
+[![Steam](https://img.shields.io/badge/Steam-161E38?style=for-the-badge&logo=steam&logoColor=7DE3EC)](https://steamcommunity.com/profiles/76561199548351461)
 
 [![joshiheramb2109@gmail.com](https://img.shields.io/badge/joshiheramb2109%40gmail.com-161E38?style=flat-square&logo=gmail&logoColor=7DE3EC)](mailto:joshiheramb2109@gmail.com) / [![herambj9823@gmail.com](https://img.shields.io/badge/herambj9823%40gmail.com-161E38?style=flat-square&logo=gmail&logoColor=7DE3EC)](mailto:herambj9823@gmail.com)
 
 </div>
 
-I build AI products and the infrastructure they run on. Day to day that means self-hosting services with Docker, Coolify and Cloudflare Tunnel, and serving local LLMs with vLLM instead of renting them through an API. On the side I'm building **Korve**: draw AWS infrastructure on a canvas, and it creates the real resources in your own account.
+**Keeping it a buck:**<br>
+Heramb, 21, AI-native software engineer, can ship fast and good.<br>
+Playing: Dark Souls 2 SOTFS
 
 ### Projects
 
