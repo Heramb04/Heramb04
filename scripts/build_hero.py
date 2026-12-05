@@ -7,6 +7,7 @@ Usage:
 
 Edit INFO below to change the card. Needs numpy.
 """
+import math
 from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -34,7 +35,8 @@ def months(start: date, end: date | None) -> float:
 
 
 def span(m: float) -> str:
-    m = max(1, round(m))
+    # Count the month you are in, the way people say "I'm 3 months in".
+    m = max(1, math.ceil(m - 1e-9))
     years, rest = divmod(m, 12)
     if not years:
         return f"{rest} mo"
